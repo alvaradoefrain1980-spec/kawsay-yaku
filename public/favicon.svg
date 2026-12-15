@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#waterGrad)"/>
+  <path d="M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0c0-10.5-15-28-15-28z" fill="#ffffff"/>
+  <path d="M24.5 41.5a7.5 7.5 0 0 0 7.5 7.5" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>
+</svg>

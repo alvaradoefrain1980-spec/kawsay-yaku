@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PublicConsultaController;
+use App\Http\Controllers\ReciboController;
+use App\Http\Controllers\Socio\DashboardController as SocioDashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -10,13 +13,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', function (Request $request) {
-    if ($request->user()) {
-        return redirect()->route($request->user()->isAdmin() ? 'admin.dashboard' : 'socio.dashboard');
-    }
-
-    return redirect()->route('login');
-});
+Route::get('/', [PublicConsultaController::class, 'index'])->name('public.consulta');
+Route::post('/planillas/{planilla}/reportar-pago', [PublicConsultaController::class, 'reportarPago'])
+    ->name('planillas.reportar-pago');
+Route::get('/recibos/{recibo}/descargar', [ReciboController::class, 'descargar'])
+    ->name('recibos.descargar');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -43,8 +44,6 @@ Route::middleware('auth')->group(function () {
         ->name('socio.')
         ->middleware('socio')
         ->group(function () {
-            Route::get('/dashboard', function () {
-                return view('socio.dashboard');
-            })->name('dashboard');
+            Route::get('/dashboard', [SocioDashboardController::class, 'index'])->name('dashboard');
         });
 });

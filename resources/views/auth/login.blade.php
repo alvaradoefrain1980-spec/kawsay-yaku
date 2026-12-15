@@ -3,52 +3,64 @@
 @section('title', 'Iniciar sesión - JAAP Kawsay Yaku')
 
 @section('content')
-    <div class="card" style="max-width:440px;margin:2rem auto;">
-        <h1 style="margin-top:0;font-size:1.35rem;">Ingreso al sistema</h1>
-        <p style="color:#475569;font-size:0.9rem;margin-bottom:1.25rem;">
-            Accede con tu correo electrónico o número de cédula.
-        </p>
+    <div class="row justify-content-center my-3">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 fw-bold mb-1">Acceso Administrativo / Socios</h1>
+                    <p class="text-muted small mb-4">
+                        Ingresa con tu correo electrónico o número de cédula.
+                    </p>
 
-        @if ($errors->any())
-            <div class="alert-error">
-                @foreach ($errors->all() as $error)
-                    <div>{{ $error }}</div>
-                @endforeach
+                    @if ($errors->any())
+                        <div class="alert alert-danger small">
+                            @foreach ($errors->all() as $error)
+                                <div>{{ $error }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('login.attempt') }}">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="login" class="form-label fw-semibold">Correo electrónico o Cédula</label>
+                            <input
+                                id="login"
+                                type="text"
+                                name="login"
+                                class="form-control"
+                                value="{{ old('login') }}"
+                                placeholder="ej. admin@kawsayyaku.ec o 1500452101"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Contraseña</label>
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                class="form-control"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input id="remember" type="checkbox" class="form-check-input" name="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <label for="remember" class="form-check-label small">Mantener sesión iniciada</label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-ky fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-        @endif
-
-        <form method="POST" action="{{ route('login.attempt') }}">
-            @csrf
-
-            <div class="form-group">
-                <label for="login">Correo electrónico o Cédula</label>
-                <input
-                    id="login"
-                    type="text"
-                    name="login"
-                    value="{{ old('login') }}"
-                    placeholder="ej. admin@kawsayyaku.ec o 1500452101"
-                    required
-                    autofocus
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">Contraseña</label>
-                <input
-                    id="password"
-                    type="password"
-                    name="password"
-                    required
-                >
-            </div>
-
-            <div class="form-group" style="display:flex;align-items:center;gap:0.5rem;">
-                <input id="remember" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
-                <label for="remember" style="margin:0;font-weight:400;">Mantener sesión iniciada</label>
-            </div>
-
-            <button type="submit" class="btn" style="width:100%;">Ingresar</button>
-        </form>
+        </div>
     </div>
 @endsection
