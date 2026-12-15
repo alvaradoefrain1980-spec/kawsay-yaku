@@ -18,6 +18,22 @@ class PublicConsultaAndPagoTest extends TestCase
 {
     use DatabaseTransactions;
 
+    private function planillaPendienteDe(Medidor $medidor): Planilla
+    {
+        return $medidor->planillas()->where('estado', 'Pendiente')->first()
+            ?? Planilla::create([
+                'medidor_id' => $medidor->id,
+                'periodo' => '2099-' . str_pad((string) random_int(1, 12), 2, '0', STR_PAD_LEFT),
+                'lectura_anterior' => 100,
+                'lectura_actual' => 115,
+                'consumo_m3' => 15,
+                'valor_total' => 3.00,
+                'fecha_emision' => now()->toDateString(),
+                'fecha_vencimiento' => now()->addDays(15)->toDateString(),
+                'estado' => 'Pendiente',
+            ]);
+    }
+
     public function test_public_homepage_has_required_seo_head_and_login_link(): void
     {
         $response = $this->get('/');
@@ -25,13 +41,20 @@ class PublicConsultaAndPagoTest extends TestCase
         $response->assertOk();
         $response->assertSee('<title>Kawsay Yaku - Consulta y Pago de Agua Potable</title>', false);
         $response->assertSee('<meta name="description"', false);
-        $response->assertSee('favicon.svg', false);
+        $response->assertSee('images/logo-kawsay-yaku.png', false);
         $response->assertSee('Acceso Administrativo / Socios');
         $response->assertSee(route('login'), false);
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('images/logo-kawsay-yaku.png', false);
     }
 
     public function test_public_lookup_by_codigo_medidor_shows_socio_and_planillas(): void
     {
+        $medidor = Medidor::where('codigo_medidor', 'MED-001')->firstOrFail();
+        $this->planillaPendienteDe($medidor);
+
         $response = $this->get('/?q=med-001');
 
         $response->assertOk();
@@ -67,7 +90,7 @@ class PublicConsultaAndPagoTest extends TestCase
     public function test_rejected_planilla_displays_admin_observation(): void
     {
         $medidor = Medidor::where('codigo_medidor', 'MED-001')->firstOrFail();
-        $planilla = $medidor->planillas()->where('estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($medidor);
 
         $planilla->update(['estado' => 'Rechazado']);
         Pago::create([
@@ -94,7 +117,7 @@ class PublicConsultaAndPagoTest extends TestCase
         $socio = User::where('cedula', '1500452105')->firstOrFail();
         $this->assertNull($socio->email);
 
-        $planilla = $socio->planillas()->where('planillas.estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($socio->medidores()->firstOrFail());
         $archivo = UploadedFile::fake()->create('comprobante.pdf', 512, 'application/pdf');
 
         $response = $this->post(route('planillas.reportar-pago', $planilla), [
@@ -124,7 +147,7 @@ class PublicConsultaAndPagoTest extends TestCase
         Storage::fake('public');
 
         $medidor = Medidor::where('codigo_medidor', 'MED-001')->firstOrFail();
-        $planilla = $medidor->planillas()->where('estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($medidor);
 
         $pagoExistente = Pago::whereNotNull('numero_referencia')->firstOrFail();
 

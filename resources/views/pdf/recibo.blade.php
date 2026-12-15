@@ -76,10 +76,24 @@
 </head>
 <body>
     <div class="header">
-        <p class="title">{{ $junta->nombre_junta ?? 'Junta Administradora de Agua Potable "Kawsay Yaku"' }}</p>
-        <p class="subtitle">
-            RUC: {{ $junta->ruc ?? 'N/D' }} &middot; {{ $junta->direccion ?? 'San Juan de Muyuna, Tena, Napo' }}
-        </p>
+        @php
+            $logoPath = public_path('images/logo-kawsay-yaku.png');
+        @endphp
+        <table style="border: none; margin-bottom: 6px;">
+            <tr>
+                @if (file_exists($logoPath))
+                    <td style="border: none; padding: 0 12px 0 0; width: 70px; vertical-align: middle;">
+                        <img src="{{ $logoPath }}" alt="Logo Kawsay Yaku" style="height: 60px; width: auto;">
+                    </td>
+                @endif
+                <td style="border: none; padding: 0; vertical-align: middle;">
+                    <p class="title">{{ $junta->nombre_junta ?? 'Junta Administradora de Agua Potable "Kawsay Yaku"' }}</p>
+                    <p class="subtitle">
+                        RUC: {{ $junta->ruc ?? 'N/D' }} &middot; {{ $junta->direccion ?? 'San Juan de Muyuna, Tena, Napo' }}
+                    </p>
+                </td>
+            </tr>
+        </table>
         <div class="badge-recibo">RECIBO INTERNO DE RECAUDACIÓN N.° {{ $recibo->numero_recibo }}</div>
         <div class="notice">Documento de control interno comunitario (no constituye comprobante electrónico del SRI).</div>
     </div>

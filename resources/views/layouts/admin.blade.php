@@ -4,9 +4,12 @@
     <div class="row g-4">
         <div class="col-lg-3">
             <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <div class="small text-uppercase text-muted fw-bold">Administración</div>
-                    <div class="fw-semibold text-truncate">{{ auth()->user()->name }}</div>
+                <div class="card-header bg-white py-3 d-flex align-items-center gap-2">
+                    <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 40px; width: auto;" class="rounded-2 border bg-white p-1">
+                    <div class="overflow-hidden">
+                        <div class="small text-uppercase text-muted fw-bold">Administración</div>
+                        <div class="fw-semibold text-truncate">{{ auth()->user()->name }}</div>
+                    </div>
                 </div>
                 <div class="list-group list-group-flush">
                     <a href="{{ route('admin.dashboard') }}" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between {{ request()->routeIs('admin.dashboard') ? 'active bg-success border-success' : '' }}">

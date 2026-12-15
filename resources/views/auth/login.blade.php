@@ -7,10 +7,13 @@
         <div class="col-md-6 col-lg-5">
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4">
-                    <h1 class="h4 fw-bold mb-1">Acceso Administrativo / Socios</h1>
-                    <p class="text-muted small mb-4">
-                        Ingresa con tu correo electrónico o número de cédula.
-                    </p>
+                    <div class="text-center mb-3">
+                        <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 64px; width: auto;" class="rounded-3 border bg-white p-1 mb-2">
+                        <h1 class="h4 fw-bold mb-1">Acceso Administrativo / Socios</h1>
+                        <p class="text-muted small mb-0">
+                            Ingresa con tu correo electrónico o número de cédula.
+                        </p>
+                    </div>
 
                     @if ($errors->any())
                         <div class="alert alert-danger small">

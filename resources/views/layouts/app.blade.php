@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="@yield('meta_description', 'Consulta en línea tus planillas de agua potable, reporta pagos por transferencia o depósito y descarga tus recibos internos de la Junta Administradora de Agua Potable Kawsay Yaku, San Juan de Muyuna, Tena.')">
     <title>@yield('title', 'Kawsay Yaku - Consulta y Pago de Agua Potable')</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-kawsay-yaku.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -58,7 +58,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark ky-navbar shadow-sm">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('public.consulta') }}">
-                <img src="{{ asset('favicon.svg') }}" alt="Logo Kawsay Yaku" width="32" height="32" class="rounded-2 bg-white p-1">
+                <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 40px; width: auto;" class="rounded-2 bg-white p-1">
                 <span class="lh-sm">
                     <strong class="d-block fs-6">JAAP Kawsay Yaku</strong>
                     <small class="d-block opacity-75" style="font-size: 0.72rem;">San Juan de Muyuna, Tena</small>

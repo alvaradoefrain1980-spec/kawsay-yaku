@@ -24,6 +24,22 @@ class AdminFase3Test extends TestCase
         return User::where('email', 'admin@kawsayyaku.ec')->firstOrFail();
     }
 
+    private function planillaPendienteDe(Medidor $medidor): Planilla
+    {
+        return $medidor->planillas()->where('estado', 'Pendiente')->first()
+            ?? Planilla::create([
+                'medidor_id' => $medidor->id,
+                'periodo' => '2099-' . str_pad((string) random_int(1, 12), 2, '0', STR_PAD_LEFT),
+                'lectura_anterior' => 100,
+                'lectura_actual' => 115,
+                'consumo_m3' => 15,
+                'valor_total' => 3.00,
+                'fecha_emision' => now()->toDateString(),
+                'fecha_vencimiento' => now()->addDays(15)->toDateString(),
+                'estado' => 'Pendiente',
+            ]);
+    }
+
     public function test_admin_dashboard_shows_real_kpis_and_navigation(): void
     {
         $response = $this->actingAs($this->admin())
@@ -58,7 +74,7 @@ class AdminFase3Test extends TestCase
 
         $admin = $this->admin();
         $medidor = Medidor::where('codigo_medidor', 'MED-001')->firstOrFail();
-        $planilla = $medidor->planillas()->where('estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($medidor);
 
         $comprobantePath = UploadedFile::fake()
             ->create('comprobante.jpg', 200, 'image/jpeg')
@@ -112,7 +128,7 @@ class AdminFase3Test extends TestCase
         Mail::fake();
 
         $socioSinEmail = User::where('cedula', '1500452105')->firstOrFail();
-        $planilla = $socioSinEmail->planillas()->where('planillas.estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($socioSinEmail->medidores()->firstOrFail());
 
         $pago = Pago::create([
             'planilla_id' => $planilla->id,
@@ -139,7 +155,7 @@ class AdminFase3Test extends TestCase
     public function test_admin_can_reject_payment_with_required_observation(): void
     {
         $medidor = Medidor::where('codigo_medidor', 'MED-003')->firstOrFail();
-        $planilla = $medidor->planillas()->where('estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($medidor);
 
         $pago = Pago::create([
             'planilla_id' => $planilla->id,
@@ -183,7 +199,7 @@ class AdminFase3Test extends TestCase
 
         $admin = $this->admin();
         $medidor = Medidor::where('codigo_medidor', 'MED-001')->firstOrFail();
-        $planilla = $medidor->planillas()->where('estado', 'Pendiente')->firstOrFail();
+        $planilla = $this->planillaPendienteDe($medidor);
 
         $response = $this->actingAs($admin)
             ->post(route('admin.ventanilla.cobrar', $planilla), [
