@@ -103,10 +103,12 @@
             <th>Fecha de pago</th>
             <td>{{ $pago->fecha_pago?->format('d/m/Y H:i') }}</td>
         </tr>
-        @if ($pago->numero_referencia)
+        @if ($pago->numero_referencia || $pago->validador)
             <tr>
                 <th>N.° Referencia</th>
-                <td colspan="3">{{ $pago->numero_referencia }}</td>
+                <td>{{ $pago->numero_referencia ?? 'Pago en ventanilla' }}</td>
+                <th>Validado por</th>
+                <td>{{ $pago->validador?->name ?? 'Administración' }}</td>
             </tr>
         @endif
     </table>

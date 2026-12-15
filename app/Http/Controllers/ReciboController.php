@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ConfiguracionJunta;
 use App\Models\Recibo;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Services\ReciboService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class ReciboController extends Controller
 {
+    public function __construct(
+        private readonly ReciboService $reciboService
+    ) {
+    }
+
     public function descargar(Request $request, Recibo $recibo): Response
     {
-        $recibo->loadMissing([
-            'pago.planilla.medidor.user',
-            'pago.validador',
-        ]);
+        $recibo->loadMissing('pago.planilla.medidor');
 
         $socioId = $recibo->pago?->planilla?->medidor?->user_id;
         $usuario = $request->user();
@@ -27,24 +28,9 @@ class ReciboController extends Controller
             abort(403, 'No tienes permisos para descargar este recibo.');
         }
 
-        $nombreArchivo = $recibo->numero_recibo . '.pdf';
+        $ruta = $this->reciboService->asegurarPdfEnDisco($recibo);
 
-        if (! Storage::disk('public')->exists($recibo->pdf_path)) {
-            $junta = ConfiguracionJunta::first();
-
-            $pdf = Pdf::loadView('pdf.recibo', [
-                'recibo' => $recibo,
-                'pago' => $recibo->pago,
-                'planilla' => $recibo->pago->planilla,
-                'medidor' => $recibo->pago->planilla->medidor,
-                'socio' => $recibo->pago->planilla->medidor->user,
-                'junta' => $junta,
-            ])->setPaper('a4', 'portrait');
-
-            Storage::disk('public')->put($recibo->pdf_path, $pdf->output());
-        }
-
-        return Storage::disk('public')->download($recibo->pdf_path, $nombreArchivo, [
+        return Storage::disk('public')->download($ruta, "{$recibo->numero_recibo}.pdf", [
             'Content-Type' => 'application/pdf',
         ]);
     }

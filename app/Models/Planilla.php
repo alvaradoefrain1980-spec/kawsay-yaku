@@ -49,4 +49,20 @@ class Planilla extends Model
     {
         return $this->hasOne(Pago::class, 'planilla_id')->where('estado_validacion', 'Aprobado');
     }
+
+    /**
+     * Calcula el valor total de la planilla según la tarifa comunitaria configurable.
+     */
+    public static function calcularValor(
+        int $consumoM3,
+        float $tarifaBase = 3.00,
+        int $metrosBase = 15,
+        float $valorM3Adicional = 0.35
+    ): float {
+        if ($consumoM3 <= $metrosBase) {
+            return round($tarifaBase, 2);
+        }
+
+        return round($tarifaBase + (($consumoM3 - $metrosBase) * $valorM3Adicional), 2);
+    }
 }
