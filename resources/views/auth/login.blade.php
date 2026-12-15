@@ -8,7 +8,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4">
                     <div class="text-center mb-3">
-                        <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 64px; width: auto;" class="rounded-3 border bg-white p-1 mb-2">
+                        <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 72px; width: 72px; object-fit: cover; border-radius: 50%; background: #fff; padding: 3px;" class="border mb-2">
                         <h1 class="h4 fw-bold mb-1">Acceso Administrativo / Socios</h1>
                         <p class="text-muted small mb-0">
                             Ingresa con tu correo electrónico o número de cédula.

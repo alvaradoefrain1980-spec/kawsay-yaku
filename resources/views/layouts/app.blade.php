@@ -58,7 +58,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark ky-navbar shadow-sm">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('public.consulta') }}">
-                <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 40px; width: auto;" class="rounded-2 bg-white p-1">
+                <img src="{{ asset('images/logo-kawsay-yaku.png') }}" alt="Logo JAAP Kawsay Yaku" style="height: 44px; width: 44px; object-fit: cover; border-radius: 50%; background: #fff; padding: 2px;">
                 <span class="lh-sm">
                     <strong class="d-block fs-6">JAAP Kawsay Yaku</strong>
                     <small class="d-block opacity-75" style="font-size: 0.72rem;">San Juan de Muyuna, Tena</small>
